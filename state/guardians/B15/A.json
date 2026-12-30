@@ -6,7 +6,7 @@
  "repo": "lixinyu-husn/cloud-open-15",
  "status": "stage_degraded",
  "source": "cloud",
- "at": "2026-12-30T01:58:24+00:00",
+ "at": "2026-12-30T01:59:46+00:00",
  "runner_os": "ubuntu-latest",
  "triangle_size": 3,
  "guardians_per_project": 60,
@@ -56,18 +56,21 @@
  ],
  "stage_health": {
   "checked": 31,
-  "healthy": 24,
+  "healthy": 23,
   "dead": [
    "CLOUD:always-on-a",
    "CLOUD:always-on-b",
-   "CLOUD:immortality-umbrella",
    "CLOUD:omni-blindspot-conquest-v47",
    "CLOUD:omni-swarm-1e8",
-   "CLOUD:wb-remote-healer",
-   "CLOUD:wish-video-immortal"
+   "CLOUD:overnight-watchdog",
+   "CLOUD:triad-keepalive-a",
+   "CLOUD:triad-keepalive-b",
+   "CLOUD:wb-remote-healer"
   ],
   "repaired": [
-   null
+   "CLOUD:overnight-watchdog",
+   "CLOUD:triad-keepalive-a",
+   "CLOUD:triad-keepalive-b"
   ],
   "stage_kinds": [
    "DISCOVER",
@@ -125,8 +128,8 @@
    "name": "AI 24x7 Immortality Umbrella (5m)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:None"
+   "healthy": true,
+   "reason": ""
   },
   {
    "id": "CLOUD:omni-ask-evolve",
@@ -213,24 +216,24 @@
    "name": "AI 24x7 Overnight Autonomous Watchdog (10m)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "last_run_failed:None"
   },
   {
    "id": "CLOUD:triad-keepalive-a",
    "name": "AI 24x7 Triad Keepalive A (triangle mutual heal + real repair)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "last_run_failed:None"
   },
   {
    "id": "CLOUD:triad-keepalive-b",
    "name": "AI 24x7 Triad Keepalive B (triangle mutual heal + real repair)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "last_run_failed:None"
   },
   {
    "id": "CLOUD:triad-keepalive-c",
@@ -285,8 +288,8 @@
    "name": "Wish Video Immortal Watchdog (15m)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:None"
+   "healthy": true,
+   "reason": ""
   },
   {
    "id": "CROSS:wb-token-cloud-probe",
@@ -342,11 +345,6 @@
   },
   {
    "type": "project",
-   "id": "CLOUD:immortality-umbrella",
-   "result": "cooldown"
-  },
-  {
-   "type": "project",
    "id": "CLOUD:omni-blindspot-conquest-v47",
    "result": "cooldown"
   },
@@ -357,12 +355,28 @@
   },
   {
    "type": "project",
-   "id": "CLOUD:wb-remote-healer",
-   "result": "cooldown"
+   "id": "CLOUD:overnight-watchdog",
+   "result": "dispatched",
+   "workflow": "overnight-watchdog.yml",
+   "code": 204
   },
   {
    "type": "project",
-   "id": "CLOUD:wish-video-immortal",
+   "id": "CLOUD:triad-keepalive-a",
+   "result": "dispatched",
+   "workflow": "triad-keepalive-a.yml",
+   "code": 204
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:triad-keepalive-b",
+   "result": "dispatched",
+   "workflow": "triad-keepalive-b.yml",
+   "code": 204
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wb-remote-healer",
    "result": "cooldown"
   },
   {
@@ -373,13 +387,7 @@
   {
    "type": "triad_sibling",
    "target": "C",
-   "result": "repaired",
-   "workflow_rebuilt": false
-  },
-  {
-   "type": "triad_sibling",
-   "result": "dispatch_failed",
-   "code": 404
+   "result": "cooldown"
   },
   {
    "type": "cross_triangle",
