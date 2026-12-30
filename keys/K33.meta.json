@@ -1,0 +1,21 @@
+{
+  "key_id": "K33",
+  "generation": 1,
+  "salt": "72adcced5f3b4f3086b715aca8d5151c",
+  "owner_name": "豆奶",
+  "owner_uid": "c40b6aa2-de1e-49ba-8d50-144411fe78e6",
+  "base_fp": "3d6bbaab9402",
+  "server_repo": "lixinyu-husn/cloud-open-15",
+  "envelope": "keys/K33-gen1.enc",
+  "cron": "32 */2 * * *",
+  "concurrency_group": "eternal-K33",
+  "triad_group": "T11",
+  "triad_role": "C",
+  "peers": [
+    "K31",
+    "K32",
+    "K49",
+    "K50"
+  ],
+  "credential_status": "active"
+}
